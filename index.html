@@ -102,14 +102,19 @@
     } */
 
     /* 朝日のときだけ重ねる、もう1枚の暗さ */
-    /* .mv__shade--asahi {
+    .mv__shade--asahi {
+      position: absolute;
+      /* 追加 */
+      inset: 0;
+      /* 追加 */
       background: linear-gradient(to bottom, rgba(20, 10, 30, 0.6), rgba(20, 10, 30, 0.5) 28%, rgba(20, 10, 30, 0) 48%);
       opacity: 0;
       transition: opacity 3s;
-    } */
+    }
 
     .mv.is-asahi .mv__shade--asahi {
-      opacity: 1;
+      opacity: 0;
+      /* 朝日でも空を暗くしない */
     }
 
     /* ========== mv：文字（上に2行） ========== */
@@ -121,101 +126,105 @@
       width: 100%;
       color: #fff;
       text-align: center;
-      text-shadow: 0 0.2cqw 1.2cqw rgba(0, 0, 0, 0.6);
       white-space: nowrap;
-      transition: text-shadow 3s;
+
+      /* 影を3枚重ねる（3行の文字すべてにかかる） */
+      /* 横 縦 ぼかし 色と濃さ */
+      text-shadow:
+        /* 影1枚目：ふちをくっきり */
+        0 0 max(4px, 0.4cqw) rgba(0, 0, 0, 1),
+        /* 影2枚目：ふちのすぐ外側を濃く */
+        0 0 max(4px, 0.9cqw) rgba(0, 0, 0, 1),
+        /* 影3枚目：まわりとなじませる */
+        0 1px max(8px, 1.6cqw) rgba(0, 0, 0, 0.6);
+
     }
 
-    /* 朝日のとき：影を濃くして、白をくっきり見せる */
-    .mv.is-asahi .mv__text {
-      text-shadow: 0 0 0.4cqw rgba(0, 0, 0, 0.8), 0 0.3cqw 1.6cqw rgba(0, 0, 0, 0.8);
-    }
+      .mv__title {
+        min-height: 1.3em;
+        font-family: "Yuji Syuku", serif;
+        font-size: 8.4cqw;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: 0.04em;
+      }
 
-    .mv__title {
-      min-height: 1.3em;
-      font-family: "Yuji Syuku", serif;
-      font-size: 8.4cqw;
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: 0.04em;
-    }
+      .mv__message {
+        min-height: 1.5em;
+        margin-top: 1cqw;
+        font-family: "Shippori Mincho", serif;
+        font-size: 4.4cqw;
+        font-weight: 700;
+        line-height: 1.5;
+      }
 
-    .mv__message {
-      min-height: 1.5em;
-      margin-top: 1cqw;
-      font-family: "Shippori Mincho", serif;
-      font-size: 4.4cqw;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .mv__char {
-      display: inline-block;
-      opacity: 0;
-      animation: mv-fade-in 0.5s ease-out forwards;
-    }
-
-    @keyframes mv-fade-in {
-      from {
+      .mv__char {
+        display: inline-block;
         opacity: 0;
-        transform: translateY(1cqw);
+        animation: mv-fade-in 0.5s ease-out forwards;
       }
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      @keyframes mv-fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(1cqw);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
-    }
 
-    /* ========== mv：スマホ（地面に立てる・動かない） ========== */
-    .mv__phone {
-      position: absolute;
-      bottom: 4cqw;
-      /* 地面の位置。-6cqw にすると尾道版のように下が切れる */
-      left: 50%;
-      height: 62cqw;
-      /* スマホの大きさ */
-      transform: translateX(-50%);
-    }
+      /* ========== mv：スマホ（地面に立てる・動かない） ========== */
+      .mv__phone {
+        position: absolute;
+        bottom: 4cqw;
+        /* 地面の位置。-6cqw にすると尾道版のように下が切れる */
+        left: 50%;
+        height: 62cqw;
+        /* スマホの大きさ */
+        transform: translateX(-50%);
+      }
 
-    .mv__phone-img {
-      position: relative;
-      display: block;
-      width: auto;
-      height: 100%;
-    }
+      .mv__phone-img {
+        position: relative;
+        display: block;
+        width: auto;
+        height: 100%;
+      }
 
-    /* 足元の影 */
-    .mv__phone::before {
-      content: "";
-      position: absolute;
-      bottom: -1.3cqw;
-      left: -6%;
-      width: 112%;
-      height: 3.6cqw;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.75);
-      filter: blur(0.9cqw);
-    }
+      /* 足元の影 */
+      .mv__phone::before {
+        content: "";
+        position: absolute;
+        bottom: -1.3cqw;
+        left: -6%;
+        width: 112%;
+        height: 3.6cqw;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.75);
+        filter: blur(0.9cqw);
+      }
 
-    /* ========== mv：飾り（スマホの左右・重ならない） ========== */
-    .mv__band {
-      position: absolute;
-      bottom: 13cqw;
-      left: 2.5cqw;
-      width: 30cqw;
-      transform: rotate(-45deg);
-      filter: drop-shadow(0 1cqw 0.8cqw rgba(0, 0, 0, 0.6));
-    }
+      /* ========== mv：飾り（スマホの左右・重ならない） ========== */
+      .mv__band {
+        position: absolute;
+        bottom: 13cqw;
+        left: 2.5cqw;
+        width: 30cqw;
+        transform: rotate(-45deg);
+        filter: drop-shadow(0 1cqw 0.8cqw rgba(0, 0, 0, 0.6));
+      }
 
-    .mv__softcream {
-      position: absolute;
-      right: 2cqw;
-      bottom: 0;
-      /* 画面の下から出ているように見せる */
-      width: 30cqw;
-      filter: drop-shadow(0 0.4cqw 1cqw rgba(0, 0, 0, 0.45));
-    }
+      .mv__softcream {
+        position: absolute;
+        right: 2cqw;
+        bottom: 0;
+        /* 画面の下から出ているように見せる */
+        width: 30cqw;
+        filter: drop-shadow(0 0.4cqw 1cqw rgba(0, 0, 0, 0.45));
+      }
   </style>
 </head>
 
