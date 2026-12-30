@@ -77,19 +77,36 @@
       }
     }
 
+    /* 朝日の写真だけ：下から上へ昇らせる 朝日の高さを上げる*/
+    .add-animation:has(img[src*="aomori"]),
+    .add-animation[src*="aomori"] {
+      animation: asahi-up 8s ease-out both;
+    }
+
+    /* cqw＆scale()で太陽の昇る高さ調整 */
+    @keyframes asahi-up {
+      from {
+        transform: translateY(22cqw) scale(1.55);
+      }
+
+      to {
+        transform: translateY(0) scale(1.55);
+      }
+    }
+
     /* 文字を読みやすくするため、上だけ少し暗くする */
-    .mv__shade {
+    /* .mv__shade {
       position: absolute;
       inset: 0;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 50%);
-    }
+    } */
 
     /* 朝日のときだけ重ねる、もう1枚の暗さ */
-    .mv__shade--asahi {
+    /* .mv__shade--asahi {
       background: linear-gradient(to bottom, rgba(20, 10, 30, 0.6), rgba(20, 10, 30, 0.5) 28%, rgba(20, 10, 30, 0) 48%);
       opacity: 0;
       transition: opacity 3s;
-    }
+    } */
 
     .mv.is-asahi .mv__shade--asahi {
       opacity: 1;
@@ -217,7 +234,8 @@
 
     <div class="mv__text">
       <h1 class="mv__title" id="js-title" aria-label="2026年ありがとう"></h1>
-      <p class="mv__message" id="js-message" aria-label="2027年もよろしくお願いいたします"></p>
+      <p class="mv__message" id="js-message" aria-label="2027年もよろしくお願いします"></p>
+      <p class="mv__message" id="js-wish" aria-label="良き1年でありますように！"></p>
     </div>
 
     <img class="mv__band" src="img/band.webp" alt="大作戦と書かれた黒いラバーバンド">
@@ -251,16 +269,26 @@
     $(".slider").on("beforeChange", (event, slick, current, next) => {
       const isAsahi = slick.$slides.eq(next).find("img[src*='aomori']").length > 0;
       $(".mv").toggleClass("is-asahi", isAsahi);
+
+      // 星空のとき、3行目を出す
+      const isStar = slick.$slides.eq(next).find("img[src*='star']").length > 0;
+      if (isStar) {
+        setTimeout(() => {
+          typeLine(document.getElementById("js-wish"), "良き1年でありますように！", 90);
+        }, 1500);
+      }
     });
 
+
+
     // ========== 文字を出す順番 ==========
-    const messageDelay = 1500; // 1行目のあと、2行目が出るまでの時間（1000 = 1秒）
+    const messageDelay = 4500; // 1行目のあと、2行目が出るまでの時間（1000 = 1秒）
 
     window.addEventListener("load", () => {
       setTimeout(() => {
         typeLine(document.getElementById("js-title"), "2026年ありがとう", 110, () => {
           setTimeout(() => {
-            typeLine(document.getElementById("js-message"), "2027年もよろしくお願いいたします", 80);
+            typeLine(document.getElementById("js-message"), "2027年もよろしくお願いします", 90);
           }, messageDelay);
         });
       }, 1000);
